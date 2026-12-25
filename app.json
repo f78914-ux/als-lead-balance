@@ -1,0 +1,63 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1094821,
+    "appName": "ALS Lead",
+    "appType": "app",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    },
+    "icon": "icon.png",
+    "vender": "EMTP-Lead",
+    "description": "ALS Resuscitation & Medication Timer for EMTP Team Lead (Amazfit Balance)"
+  },
+  "permissions": [],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "3.0.0",
+      "target": "3.0.0",
+      "minVersion": "3.0"
+    }
+  },
+  "targets": {
+    "balance": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/tools",
+            "page/log"
+          ]
+        }
+      },
+      "platforms": [
+        {
+          "name": "Monaco",
+          "deviceSource": 8519936
+        },
+        {
+          "name": "MonacoWN",
+          "deviceSource": 8519937
+        },
+        {
+          "name": "MonacoW",
+          "deviceSource": 8519939
+        }
+      ],
+      "designWidth": 480
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "ALS Lead"
+    },
+    "zh-TW": {
+      "appName": "ALS急救領隊"
+    },
+    "zh-CN": {
+      "appName": "ALS急救领队"
+    }
+  },
+  "defaultLanguage": "zh-TW"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "als-lead-balance",
+  "version": "1.0.0",
+  "description": "ALS Emergency Protocol & Medication Reminder for EMTP Team Lead (Amazfit Balance / Zepp OS 3+)",
+  "scripts": {
+    "build": "zeus build --target \"Amazfit Balance\"",
+    "preview": "zeus preview --target \"Amazfit Balance\""
+  }
+}
