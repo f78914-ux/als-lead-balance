@@ -14,7 +14,7 @@
   <img src="docs/install-qr.png" alt="Zepp OS Install QR Code" width="280" />
 </p>
 
-`zpkd1://raw.githubusercontent.com/f78914-ux/als-lead-balance/main/dist/als-lead-balance.zpk`
+`zpkd1://raw.githubusercontent.com/f78914-ux/als-lead-balance/main/dist/als-lead-balance-preview.zpk`
 
 ### 安裝步驟（首次需開啟 Zepp App 開發者模式）
 1. 開啟手機 **Zepp App** → **個人檔案 (Profile)** → **設定 (Settings)** → **關於 (About)**。
