@@ -5,14 +5,17 @@
     "appName": "ALS Lead",
     "appType": "app",
     "version": {
-      "code": 1,
-      "name": "1.0.0"
+      "code": 2,
+      "name": "1.0.1"
     },
     "icon": "icon.png",
     "vender": "EMTP-Lead",
     "description": "ALS Resuscitation & Medication Timer for EMTP Team Lead (Amazfit Balance)"
   },
-  "permissions": [],
+  "permissions": [
+    "data:os.device.info",
+    "device:os.local_storage"
+  ],
   "runtime": {
     "apiVersion": {
       "compatible": "3.0.0",

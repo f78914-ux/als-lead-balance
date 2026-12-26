@@ -2,7 +2,19 @@ import { LocalStorage } from '@zos/storage'
 import { Vibrator } from '@zos/sensor'
 
 const STORAGE_KEY = 'als_lead_state_v1'
-const storage = new LocalStorage()
+let storageInstance = null
+let fallbackState = null
+
+function getStorage() {
+  if (!storageInstance) {
+    try {
+      storageInstance = new LocalStorage()
+    } catch (e) {
+      storageInstance = null
+    }
+  }
+  return storageInstance
+}
 
 let vibratorInstance = null
 let activePulseTimers = []
@@ -132,13 +144,17 @@ function createDefaultState(epiIntervalMin = 3) {
 
 export function saveState(state) {
   try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(state))
+    const st = getStorage()
+    if (st) {
+      st.setItem(STORAGE_KEY, JSON.stringify(state))
+    }
   } catch (e) {}
 }
 
 export function initState() {
   try {
-    const raw = storage.getItem(STORAGE_KEY)
+    const st = getStorage()
+    const raw = st ? st.getItem(STORAGE_KEY) : null
     if (raw) {
       const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
       if (parsed && typeof parsed === 'object') {
@@ -149,12 +165,31 @@ export function initState() {
   return createDefaultState(3)
 }
 
+function getGlobalBucket() {
+  try {
+    const app = getApp()
+    if (app && app._options && app._options.globalData) {
+      return app._options.globalData
+    }
+    if (app && app.globalData) {
+      return app.globalData
+    }
+  } catch (e) {}
+  return null
+}
+
 export function getState() {
-  const app = getApp()
-  if (!app.globalData.state) {
-    app.globalData.state = initState()
+  const bucket = getGlobalBucket()
+  if (bucket) {
+    if (!bucket.state) {
+      bucket.state = initState()
+    }
+    return bucket.state
   }
-  return app.globalData.state
+  if (!fallbackState) {
+    fallbackState = initState()
+  }
+  return fallbackState
 }
 
 export function addLog(state, label) {

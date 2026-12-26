@@ -54,14 +54,28 @@ Page({
   },
 
   build() {
-    const s = getState()
-    this.setupGestureGuard()
+    try {
+      const s = getState()
+      this.setupGestureGuard()
 
-    if (!s.active) {
-      this.buildIdleUI(s)
-    } else {
-      this.buildActiveUI(s)
-      this.startTickLoop()
+      if (!s.active) {
+        this.buildIdleUI(s)
+      } else {
+        this.buildActiveUI(s)
+        this.startTickLoop()
+      }
+    } catch (e) {
+      createWidget(widget.TEXT, {
+        x: 40,
+        y: 160,
+        w: 400,
+        h: 160,
+        text: 'ERR: ' + String(e && e.message ? e.message : e),
+        color: 0xff5555,
+        text_size: 24,
+        align_h: align.CENTER_H,
+        align_v: align.CENTER_V
+      })
     }
   },
 

@@ -6,7 +6,9 @@ App({
   },
 
   onCreate() {
-    this.globalData.state = initState()
+    try {
+      this.globalData.state = initState()
+    } catch (e) {}
   },
 
   onDestroy() {}
